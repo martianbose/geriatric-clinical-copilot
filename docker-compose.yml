@@ -1,0 +1,16 @@
+services:
+  clinical-copilot:
+    build: .
+    container_name: geriatric-clinical-copilot
+    ports:
+      - "8000:8000"
+    environment:
+      CLINICAL_API_TOKEN: ${CLINICAL_API_TOKEN:?Set CLINICAL_API_TOKEN in environment}
+      AUDIT_LEDGER_BACKEND: sqlite
+      AUDIT_LEDGER_PATH: /data/audit_ledger.db
+    volumes:
+      - copilot_audit_data:/data
+    restart: unless-stopped
+
+volumes:
+  copilot_audit_data:

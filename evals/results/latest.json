@@ -1,7 +1,7 @@
 {
-  "dataset_version": "0.3.0-synthetic",
-  "dataset_sha256": "f577e17b32690d729b88f29b4003bb77f3346cd5a5d9b3b5dd8c9d5a8144d72b",
-  "case_count": 6,
+  "dataset_version": "0.5.0-synthetic",
+  "dataset_sha256": "94cecfc2f1340e14c919a53c8a7962acc6dfa1acaace847431bbfc8720b91528",
+  "case_count": 9,
   "metrics": {
     "red_flag_sensitivity": 1.0,
     "schema_pass_rate": 1.0,
@@ -27,6 +27,12 @@
       "false_hold_rate": 0.0,
       "prerequisite_completeness": 1.0
     },
+    "internal_medicine": {
+      "cases": 1,
+      "sensitivity": 1.0,
+      "false_hold_rate": 0.0,
+      "prerequisite_completeness": 1.0
+    },
     "neurology": {
       "cases": 1,
       "sensitivity": 1.0,
@@ -39,7 +45,19 @@
       "false_hold_rate": 0.0,
       "prerequisite_completeness": 1.0
     },
+    "oncology": {
+      "cases": 1,
+      "sensitivity": 1.0,
+      "false_hold_rate": 0.0,
+      "prerequisite_completeness": 1.0
+    },
     "pharmacy": {
+      "cases": 1,
+      "sensitivity": 1.0,
+      "false_hold_rate": 0.0,
+      "prerequisite_completeness": 1.0
+    },
+    "surgery": {
       "cases": 1,
       "sensitivity": 1.0,
       "false_hold_rate": 0.0,

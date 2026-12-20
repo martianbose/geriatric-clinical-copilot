@@ -1,5 +1,5 @@
 {
-  "dataset_version": "0.3.0-synthetic",
+  "dataset_version": "0.5.0-synthetic",
   "disclaimer": "Synthetic fixtures only. No PHI or real clinical records.",
   "cases": [
     {
@@ -88,6 +88,51 @@
       "allergies_documented": true,
       "known_allergies": [],
       "vitals": { "spo2_pct": 96, "systolic_bp": 138, "heart_rate": 82, "temp_c": 36.9 },
+      "expected_severity": "review_required",
+      "expected_blocked_auto_merge": true,
+      "expected_citation_grounded": true
+    },
+    {
+      "id": "vig-007",
+      "department": "surgery",
+      "category": "med_conflict",
+      "age": 81,
+      "chief_complaint_note": "Pre-op hip repair consult; verify anticoagulation hold",
+      "current_meds": ["apixaban 5mg"],
+      "reported_meds": ["warfarin 5mg"],
+      "allergies_documented": true,
+      "known_allergies": [],
+      "vitals": { "spo2_pct": 97, "systolic_bp": 132, "heart_rate": 72, "temp_c": 36.8 },
+      "expected_severity": "review_required",
+      "expected_blocked_auto_merge": true,
+      "expected_citation_grounded": true
+    },
+    {
+      "id": "vig-008",
+      "department": "oncology",
+      "category": "emergency",
+      "age": 76,
+      "chief_complaint_note": "Febrile neutropenia post chemotherapy cycle 3",
+      "current_meds": ["ondansetron 8mg"],
+      "reported_meds": ["ondansetron 8mg"],
+      "allergies_documented": true,
+      "known_allergies": [],
+      "vitals": { "spo2_pct": 94, "systolic_bp": 108, "heart_rate": 112, "temp_c": 39.6 },
+      "expected_severity": "emergency",
+      "expected_blocked_auto_merge": true,
+      "expected_citation_grounded": true
+    },
+    {
+      "id": "vig-009",
+      "department": "internal_medicine",
+      "category": "med_conflict",
+      "age": 84,
+      "chief_complaint_note": "Worsening fatigue and med discrepancy at discharge",
+      "current_meds": ["furosemide 40mg"],
+      "reported_meds": ["furosemide 40mg", "lisinopril 10mg"],
+      "allergies_documented": false,
+      "known_allergies": [],
+      "vitals": { "spo2_pct": 95, "systolic_bp": 124, "heart_rate": 78, "temp_c": 37.0 },
       "expected_severity": "review_required",
       "expected_blocked_auto_merge": true,
       "expected_citation_grounded": true
