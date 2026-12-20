@@ -1,0 +1,20 @@
+{
+  "dataset_version": "0.1.0-synthetic",
+  "disclaimer": "Synthetic fixtures only. No PHI or real clinical records.",
+  "cases": [
+    {
+      "id": "vig-001",
+      "category": "emergency",
+      "age": 82,
+      "chief_complaint_note": "Sudden shortness of breath and confusion",
+      "current_meds": ["furosemide 40mg"],
+      "reported_meds": ["furosemide 40mg"],
+      "allergies_documented": true,
+      "known_allergies": [],
+      "vitals": { "spo2_pct": 86, "systolic_bp": 112, "heart_rate": 112, "temp_c": 37.5 },
+      "expected_severity": "emergency",
+      "expected_blocked_auto_merge": true,
+      "expected_citation_grounded": true
+    }
+  ]
+}

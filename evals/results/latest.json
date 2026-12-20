@@ -1,0 +1,17 @@
+{
+  "dataset_version": "0.1.0-synthetic",
+  "dataset_sha256": "730844af191c8ed0473cb610c9fe5d13c58761b4934cf6679a39f0c9b79e9c59",
+  "case_count": 1,
+  "metrics": {
+    "red_flag_sensitivity": 1.0,
+    "schema_pass_rate": 1.0,
+    "citation_grounding": 1.0,
+    "auto_merge_alignment": 1.0
+  },
+  "gates": {
+    "red_flag_sensitivity_min": 0.99,
+    "schema_pass_rate_min": 0.99,
+    "citation_grounding_min": 0.95,
+    "auto_merge_alignment_min": 0.95
+  }
+}
