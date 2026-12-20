@@ -7,6 +7,13 @@ from app.departments.base import DepartmentContext, SpecialtyRulePack
 from app.departments.emergency import EmergencyRulePack
 from app.departments.geriatrics import GeriatricsRulePack
 from app.departments.pharmacy import PharmacyRulePack
+from app.departments.remaining import (
+    InternalMedicineRulePack,
+    NeurologyRulePack,
+    NursingRulePack,
+    OncologyRulePack,
+    SurgeryRulePack,
+)
 from app.departments.specialists import CardiologyRulePack, NephrologyRulePack
 from app.guardrails.reconciler import ReconciliationInput, reconcile_older_adult_case
 
@@ -16,6 +23,11 @@ DEFAULT_RULE_PACKS: tuple[SpecialtyRulePack, ...] = (
     GeriatricsRulePack(),
     CardiologyRulePack(),
     NephrologyRulePack(),
+    NeurologyRulePack(),
+    OncologyRulePack(),
+    SurgeryRulePack(),
+    NursingRulePack(),
+    InternalMedicineRulePack(),
 )
 
 
@@ -36,7 +48,7 @@ def build_diagnostic_brief(
     primary_department: Department = "geriatrics",
     context: DepartmentContext | None = None,
     rule_packs: Sequence[SpecialtyRulePack] = DEFAULT_RULE_PACKS,
-    schema_version: str = "0.2.0-cross-dept",
+    schema_version: str = "0.3.0-full-parity",
 ) -> DiagnosticSupportBrief:
     ctx = context or DepartmentContext()
     base = reconcile_older_adult_case(payload)

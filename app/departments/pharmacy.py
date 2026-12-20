@@ -2,15 +2,19 @@ from __future__ import annotations
 
 from app.contracts.handoff import Department
 from app.departments.base import DepartmentContext, DepartmentFinding
+from app.guardrails.med_normalizer import normalize_med_set
 from app.guardrails.reconciler import GuardrailDecision, ReconciliationInput
 
-RENAL_SENSITIVE_MEDS = {"metformin", "lisinopril", "apixaban", "rivaroxaban", "dabigatran", "nsaid", "ibuprofen"}
-NSAID_TERMS = {"ibuprofen", "naproxen", "diclofenac", "celecoxib", "nsaids"}
+RENAL_SENSITIVE_INGREDIENTS = {
+    "metformin", "lisinopril", "apixaban", "rivaroxaban", "dabigatran",
+    "ibuprofen", "naproxen", "diclofenac", "celecoxib", "nsaid_class",
+}
+NSAID_INGREDIENTS = {"ibuprofen", "naproxen", "diclofenac", "celecoxib", "nsaid_class"}
 
 
 class PharmacyRulePack:
     department: Department = "pharmacy"
-    version: str = "0.1.0"
+    version: str = "0.2.0"
 
     def evaluate(
         self,
@@ -26,15 +30,17 @@ class PharmacyRulePack:
         force_block = False
         attestation = False
 
-        combined_meds = " ".join(payload.current_meds + payload.reported_meds).lower()
-        allergies = {a.strip().lower() for a in payload.known_allergies}
+        curr_ing = normalize_med_set(payload.current_meds)
+        rep_ing = normalize_med_set(payload.reported_meds)
+        combined_ing = curr_ing | rep_ing
+        allergy_ing = normalize_med_set(payload.known_allergies)
 
-        if any(term in allergies for term in NSAID_TERMS) and any(t in combined_meds for t in NSAID_TERMS):
+        if (allergy_ing & NSAID_INGREDIENTS) and (combined_ing & NSAID_INGREDIENTS):
             flags.append("PHARM_ALLERGY_CROSS_REACTIVITY_NSAID")
             force_block = True
             attestation = True
 
-        if any(med in combined_meds for med in RENAL_SENSITIVE_MEDS):
+        if combined_ing & RENAL_SENSITIVE_INGREDIENTS:
             if context.egfr_ml_min is None:
                 flags.append("PHARM_MISSING_EGFR_FOR_RENAL_MED")
                 prereqs.append("egfr_lab")
@@ -49,7 +55,7 @@ class PharmacyRulePack:
                 force_block = True
                 attestation = True
 
-        if "MEDICATION_LIST_MISMATCH" in base_decision.flags:
+        if "MEDICATION_LIST_MISMATCH" in base_decision.flags or curr_ing != rep_ing:
             flags.append("PHARM_RECONCILIATION_DISCREPANCY")
             workup.append("brown_bag_medication_verification")
 
