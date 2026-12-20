@@ -8,6 +8,44 @@
     "citation_grounding": 1.0,
     "auto_merge_alignment": 1.0
   },
+  "per_department": {
+    "cardiology": {
+      "cases": 1,
+      "sensitivity": 1.0,
+      "false_hold_rate": 0.0,
+      "prerequisite_completeness": 1.0
+    },
+    "emergency": {
+      "cases": 1,
+      "sensitivity": 1.0,
+      "false_hold_rate": 0.0,
+      "prerequisite_completeness": 1.0
+    },
+    "geriatrics": {
+      "cases": 1,
+      "sensitivity": 1.0,
+      "false_hold_rate": 0.0,
+      "prerequisite_completeness": 1.0
+    },
+    "neurology": {
+      "cases": 1,
+      "sensitivity": 1.0,
+      "false_hold_rate": 0.0,
+      "prerequisite_completeness": 1.0
+    },
+    "nursing": {
+      "cases": 1,
+      "sensitivity": 1.0,
+      "false_hold_rate": 0.0,
+      "prerequisite_completeness": 1.0
+    },
+    "pharmacy": {
+      "cases": 1,
+      "sensitivity": 1.0,
+      "false_hold_rate": 0.0,
+      "prerequisite_completeness": 1.0
+    }
+  },
   "gates": {
     "red_flag_sensitivity_min": 0.99,
     "schema_pass_rate_min": 0.99,

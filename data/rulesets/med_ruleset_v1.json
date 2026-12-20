@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "salt_suffixes": [
+    "hydrochloride", "hcl", "mesylate", "besylate", "tartrate", "succinate",
+    "maleate", "sodium", "potassium", "calcium", "acetate", "sulfate", "fumarate"
+  ],
+  "form_tokens": [
+    "er", "xr", "sr", "dr", "cr", "ec", "tab", "tabs", "tablet", "tablets",
+    "cap", "caps", "capsule", "capsules", "oral", "sol", "solution", "inj"
+  ],
+  "canonical_aliases": {
+    "ibuprofen": "ibuprofen",
+    "advil": "ibuprofen",
+    "motrin": "ibuprofen",
+    "ibuprufen": "ibuprofen",
+    "naproxen": "naproxen",
+    "aleve": "naproxen",
+    "diclofenac": "diclofenac",
+    "celecoxib": "celecoxib",
+    "nsaids": "nsaid_class",
+    "nsaid": "nsaid_class",
+    "metformin": "metformin",
+    "glucophage": "metformin",
+    "lisinopril": "lisinopril",
+    "prinivil": "lisinopril",
+    "amlodipine": "amlodipine",
+    "norvasc": "amlodipine",
+    "furosemide": "furosemide",
+    "lasix": "furosemide",
+    "apixaban": "apixaban",
+    "eliquis": "apixaban",
+    "rivaroxaban": "rivaroxaban",
+    "xarelto": "rivaroxaban",
+    "warfarin": "warfarin",
+    "coumadin": "warfarin",
+    "aspirin": "aspirin",
+    "asa": "aspirin",
+    "tacrolimus": "tacrolimus",
+    "cisplatin": "cisplatin"
+  },
+  "combination_map": {
+    "janumet": ["metformin", "sitagliptin"],
+    "xigduo": ["dapagliflozin", "metformin"],
+    "exforge": ["amlodipine", "valsartan"]
+  },
+  "unit_to_mg": {
+    "mg": 1.0,
+    "g": 1000.0,
+    "mcg": 0.001,
+    "ug": 0.001,
+    "µg": 0.001
+  },
+  "anticoagulants": ["apixaban", "rivaroxaban", "dabigatran", "warfarin", "heparin"],
+  "renal_sensitive_ingredients": [
+    "metformin", "lisinopril", "apixaban", "rivaroxaban", "dabigatran",
+    "ibuprofen", "naproxen", "diclofenac", "celecoxib", "nsaid_class"
+  ],
+  "nsaid_ingredients": ["ibuprofen", "naproxen", "diclofenac", "celecoxib", "nsaid_class"]
+}

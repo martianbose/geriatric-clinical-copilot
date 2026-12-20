@@ -8,7 +8,7 @@ from typing import Literal
 from fastapi import Depends, FastAPI, Header, HTTPException, status
 from pydantic import BaseModel, Field
 
-from app.audit.ledger import AuditLedger
+from app.audit.ledger import AuditLedger, SQLiteAuditLedger
 from app.contracts.handoff import Department, DiagnosticSupportBrief
 from app.departments.base import DepartmentContext
 from app.guardrails.reconciler import ReconciliationInput, Vitals
@@ -47,11 +47,23 @@ class ReconcileRequest(BaseModel):
     override_reason: str | None = None
 
 
+def _resolve_expected_token() -> str:
+    token = os.getenv("CLINICAL_API_TOKEN", "").strip()
+    if token:
+        return token
+    if os.getenv("ALLOW_INSECURE_DEV_TOKEN") == "1":
+        return "dev-local-token"
+    raise HTTPException(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        detail="CLINICAL_API_TOKEN is not configured",
+    )
+
+
 def verify_auth(
     authorization: str | None = Header(default=None),
     x_actor_role: str | None = Header(default=None),
 ) -> str:
-    expected_token = os.getenv("CLINICAL_API_TOKEN", "dev-local-token")
+    expected_token = _resolve_expected_token()
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing bearer token")
     token = authorization.removeprefix("Bearer ").strip()
@@ -62,14 +74,21 @@ def verify_auth(
     return x_actor_role
 
 
+def _build_ledger(ledger_path: Path | None = None) -> AuditLedger | SQLiteAuditLedger:
+    backend = os.getenv("AUDIT_LEDGER_BACKEND", "jsonl").lower()
+    resolved = ledger_path or Path(os.getenv("AUDIT_LEDGER_PATH", "audit_log.jsonl"))
+    if backend == "sqlite" or resolved.suffix in {".db", ".sqlite", ".sqlite3"}:
+        return SQLiteAuditLedger(resolved)
+    return AuditLedger(resolved)
+
+
 def create_app(ledger_path: Path | None = None) -> FastAPI:
-    api = FastAPI(title="Geriatric & Multi-Department Clinical Copilot", version="0.3.0")
-    resolved_ledger = ledger_path or Path(os.getenv("AUDIT_LEDGER_PATH", "audit_log.jsonl"))
-    ledger = AuditLedger(resolved_ledger)
+    api = FastAPI(title="Geriatric & Multi-Department Clinical Copilot", version="0.4.0")
+    ledger = _build_ledger(ledger_path)
 
     @api.get("/health")
     def health() -> dict[str, str]:
-        return {"status": "ok", "version": "0.3.0"}
+        return {"status": "ok", "version": "0.4.0"}
 
     @api.post("/reconcile", response_model=DiagnosticSupportBrief)
     def reconcile(req: ReconcileRequest, actor_role: str = Depends(verify_auth)) -> DiagnosticSupportBrief:
@@ -97,6 +116,18 @@ def create_app(ledger_path: Path | None = None) -> FastAPI:
             override_reason=req.override_reason,
         )
         return brief
+
+    @api.get("/briefs/{correlation_id}")
+    def get_brief_audit(correlation_id: str, actor_role: str = Depends(verify_auth)) -> dict[str, object]:
+        entries = ledger.read_by_correlation_id(correlation_id)
+        if not entries:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Correlation ID not found")
+        return {"correlation_id": correlation_id, "requested_by_role": actor_role, "entries": entries}
+
+    @api.get("/audit/verify")
+    def verify_audit_chain(actor_role: str = Depends(verify_auth)) -> dict[str, object]:
+        valid, count, error = ledger.verify_chain()
+        return {"valid": valid, "entry_count": count, "error": error, "checked_by_role": actor_role}
 
     return api
 
